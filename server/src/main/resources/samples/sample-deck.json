@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {"id": "sample-es-01", "subject": "Spanish", "topic": "Words", "prompt": "Spanish for \"cat\"?", "choices": ["gato", "perro", "pez", "ave"], "answer": 0},
+    {"id": "sample-es-02", "subject": "Spanish", "topic": "Words", "prompt": "Spanish for \"water\"?", "choices": ["agua", "leche", "pan", "sal"], "answer": 0},
+    {"id": "sample-es-03", "subject": "Spanish", "topic": "Words", "prompt": "Spanish for \"red\"?", "choices": ["rojo", "azul", "verde", "negro"], "answer": 0},
+    {"id": "sample-es-04", "subject": "Spanish", "topic": "Words", "prompt": "Spanish for \"book\"?", "choices": ["libro", "mesa", "casa", "silla"], "answer": 0},
+    {"id": "sample-es-05", "subject": "Spanish", "topic": "Greetings", "prompt": "Spanish for \"thank you\"?", "typed": ["gracias"]},
+    {"id": "sample-es-06", "subject": "Spanish", "topic": "Greetings", "prompt": "Spanish for \"good morning\"?", "typed": ["buenos días", "buenos dias"]},
+    {"id": "sample-sci-01", "subject": "Science", "topic": "Chemistry", "prompt": "Chemical symbol for gold?", "choices": ["Au", "Ag", "Gd", "Go"], "answer": 0},
+    {"id": "sample-sci-02", "subject": "Science", "topic": "Chemistry", "prompt": "Water boils at sea level at how many °C?", "choices": ["100", "90", "212", "120"], "answer": 0},
+    {"id": "sample-sci-03", "subject": "Science", "topic": "Chemistry", "prompt": "Gas plants take in for photosynthesis?", "typed": ["carbon dioxide", "CO2"]},
+    {"id": "sample-sci-04", "subject": "Science", "topic": "Space", "prompt": "How many planets orbit our Sun?", "choices": ["8", "9", "7", "10"], "answer": 0},
+    {"id": "sample-sci-05", "subject": "Science", "topic": "Space", "prompt": "The closest star to Earth?", "typed": ["the Sun", "sun"]},
+    {"id": "sample-sci-06", "subject": "Science", "topic": "Biology", "prompt": "Which part of a cell makes most of its energy?", "typed": ["mitochondria", "mitochondrion"]},
+    {"id": "sample-sci-07", "subject": "Science", "topic": "Physics", "prompt": "Newton's 2nd law?", "typed": ["F = ma", "F=ma", "net force = mass times acceleration"]}
+  ]
+}

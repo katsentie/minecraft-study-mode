@@ -1,0 +1,14 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+.vscode/
+# never commit keys
+*.key
+recall-secrets.properties
+.env
+.tmp/
+# notes for the first build, not part of the project
+HANDOFF.md

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "recall",
+  "version": "${version}",
+  "name": "Minecraft Study Mode",
+  "description": "Study questions when you die (and, in Survival mode, before trades and workstations), answered with your hotbar keys or your voice. Client only.",
+  "authors": ["Avalenced"],
+  "license": "MIT",
+  "icon": "assets/recall/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.recall.mod.RecallClient"],
+    "modmenu": ["dev.recall.mod.compat.ModMenuEntry"]
+  },
+  "mixins": ["recall.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
