@@ -1,6 +1,6 @@
 # Minecraft Study Mode
 
-A client-side Fabric mod for Minecraft 26.3 that asks a study question each time you die. Your hotbar moves to the middle of the screen and becomes the answer slots: press 1 to 9 to answer. Longer answers are typed into a chat-style bar. Hearts show how well you know the card, hunger shows your progress on everything you're studying, and the XP bar is the timer.
+A client-side Fabric mod for Minecraft 26.4.1 that asks a study question each time you die. Your hotbar moves to the middle of the screen and becomes the answer slots: press 1 to 9 to answer. Longer answers are typed into a chat-style bar. Hearts show how well you know the card, hunger shows your progress on everything you're studying, and the XP bar is the timer.
 
 Works for any subject. No AI is needed. If one is found on your computer, Study Mode can use it to draft cards and grade typed answers.
 
@@ -22,7 +22,7 @@ To build and test only the parts that don't need Minecraft:
 
 ## Install
 
-1. Install Fabric Loader for 26.3 and Fabric API.
+1. Install Fabric Loader for 26.4.1 and Fabric API.
 2. Put `minecraft-study-mode-0.1.0.jar` in your `mods` folder.
 3. Start the game. Study Mode starts a small helper on your computer (127.0.0.1 only) using the same Java as Minecraft. It stops when the game closes.
 
@@ -107,4 +107,4 @@ Remove Study Mode for any run you submit. The off switch stops cards, but leader
 ## Status
 
 - `core` (study logic) and `server` (local helper) build and their tests pass.
-- The `mod` module has never been compiled with Fabric's tools or run in game. Fabric's Maven was blocked where it was written, so it was only type-checked against the decompiled 26.3 source. Expect small fixes on first build.
+- The `mod` module builds against Minecraft 26.4.1.

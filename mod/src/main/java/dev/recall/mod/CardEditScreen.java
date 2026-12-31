@@ -189,8 +189,9 @@ public final class CardEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        super.extractRenderState(g, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        float a = g.partialTicks();
+        super.extractRenderState(g);
         g.centeredText(font, title, width / 2, 10, 0xFFFFFFFF);
         int formW = Math.min(width - 20, 330);
         int x = (width - formW) / 2;

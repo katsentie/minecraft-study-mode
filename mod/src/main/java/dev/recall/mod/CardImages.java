@@ -9,8 +9,9 @@ import java.util.Map;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,7 +62,11 @@ public final class CardImages {
             Identifier id = Identifier.fromNamespaceAndPath(RecallClient.ID, "card_image/" + (next++));
             int w = img.getWidth();
             int h = img.getHeight();
-            Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(() -> "Study card image " + name, img));
+            // from2dImage copies the picture to the graphics card, so the image itself can go
+            try (img) {
+                Minecraft.getInstance().getTextureManager().registerProvider(id,
+                        new ExternalTextureProvider(TextureResources.from2dImage(() -> "Study card image " + name, img)));
+            }
             return Optional.of(new Image(id, w, h));
         } catch (Exception e) {
             LOG.warn("Card image {} couldn't be read (PNG only): {}", name, e.toString());
@@ -70,7 +75,7 @@ public final class CardImages {
     }
 
     public static void draw(GuiGraphicsExtractor g, Image img, int x, int y, int width, int height) {
-        g.blit(RenderPipelines.GUI_TEXTURED, img.id(), x, y, 0f, 0f, width, height,
+        g.blit(GuiPipeline.TEXTURED, img.id(), x, y, 0f, 0f, width, height,
                 img.width(), img.height(), img.width(), img.height());
     }
 

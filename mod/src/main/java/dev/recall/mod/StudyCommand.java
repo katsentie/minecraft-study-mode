@@ -5,7 +5,7 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import com.mojang.brigadier.context.CommandContext;
 import dev.recall.core.Protocol;
 import java.util.ArrayList;
@@ -67,7 +67,7 @@ public final class StudyCommand {
                                 .suggests((c, b) -> {
                                     List<String> options = new ArrayList<>(subjects());
                                     options.add("all");
-                                    return SharedSuggestionProvider.suggest(options, b);
+                                    return SuggestionContext.suggest(options, b);
                                 })
                                 .executes(StudyCommand::study)))
                 .then(literal("toggle").executes(c -> setEnabled(c, !RecallClient.link().settings().enabled)))

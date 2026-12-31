@@ -92,15 +92,15 @@ public final class CardScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         // No blur: the world stays visible behind the card. Between cards, or while respawning,
         // keep the death tint the card draws so nothing flashes.
         if (CardSession.current() == null && isDead()) graphics.fillGradient(0, 0, width, height, 0x60500000, 0xA0803030);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        extractBackground(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        extractBackground(graphics);
         CardSession s = CardSession.current();
         if (s != null) s.tick();
     }
