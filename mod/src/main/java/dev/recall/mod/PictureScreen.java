@@ -17,8 +17,8 @@ public final class PictureScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractRenderState(g, mouseX, mouseY, a);
         var img = CardImages.get(image);
         if (img.isEmpty()) {
             g.centeredText(font, "Picture not found: " + image, width / 2, height / 2, 0xFFFFFFFF);

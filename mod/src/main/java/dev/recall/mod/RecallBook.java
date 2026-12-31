@@ -1,6 +1,6 @@
 package dev.recall.mod;
 
-import com.mojang.blaze3d.Blaze3D;
+import net.minecraft.util.Util;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.recall.core.Card;
 import dev.recall.core.Protocol;
@@ -19,7 +19,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -483,7 +483,7 @@ public final class RecallBook extends Screen {
     private void open(Path dir) {
         try {
             Files.createDirectories(dir);
-            Blaze3D.openPath(dir);
+            Util.getPlatform().openPath(dir);
             status = "Opened " + dir.getFileName() + ".";
         } catch (Exception e) {
             status = "Couldn't open the folder.";
@@ -549,24 +549,21 @@ public final class RecallBook extends Screen {
     // ---- drawing ----
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g) {
-        super.extractBackground(g);
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractBackground(g, mouseX, mouseY, a);
         g.pose().pushMatrix();
         g.pose().scale(k, k);
-        g.blit(GuiPipeline.TEXTURED, BOOK, left, top, 0.0f, 0.0f, 192, 192, 256, 256);
+        g.blit(RenderPipelines.GUI_TEXTURED, BOOK, left, top, 0.0f, 0.0f, 192, 192, 256, 256);
         g.pose().popMatrix();
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX();
-        int mouseY = g.mouseY();
-        float a = g.partialTicks();
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         int mx = (int) (mouseX / k);
         int my = (int) (mouseY / k);
         g.pose().pushMatrix();
         g.pose().scale(k, k);
-        super.extractRenderState(g);
+        super.extractRenderState(g, mx, my, a);
         hits.clear();
         int x0 = left + TEXT_X;
 
@@ -651,10 +648,10 @@ public final class RecallBook extends Screen {
         // Hearts: how well you know it, as on the card.
         for (int i = 0; i < 10; i++) {
             int hx = x0 + i * 8;
-            g.blitSprite(GuiPipeline.TEXTURED, HEART_EMPTY, hx, y, 9, 9);
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_EMPTY, hx, y, 9, 9);
             int leftHalf = it.halfHearts - i * 2;
-            if (leftHalf >= 2) g.blitSprite(GuiPipeline.TEXTURED, HEART_FULL, hx, y, 9, 9);
-            else if (leftHalf == 1) g.blitSprite(GuiPipeline.TEXTURED, HEART_HALF, hx, y, 9, 9);
+            if (leftHalf >= 2) g.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_FULL, hx, y, 9, 9);
+            else if (leftHalf == 1) g.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_HALF, hx, y, 9, 9);
         }
         y += 11;
         String seen = it.reviews == 0 ? "Not asked yet" : "Right " + it.right + " of " + it.reviews;

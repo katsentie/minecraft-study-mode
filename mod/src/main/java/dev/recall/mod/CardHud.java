@@ -5,10 +5,11 @@ import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -62,7 +63,7 @@ public final class CardHud {
             VanillaHudElements.HOTBAR, VanillaHudElements.SPECTATOR_MENU, VanillaHudElements.SPECTATOR_TOOLTIP,
             VanillaHudElements.HEALTH_BAR, VanillaHudElements.FOOD_BAR, VanillaHudElements.ARMOR_BAR,
             VanillaHudElements.AIR_BAR, VanillaHudElements.MOUNT_HEALTH, VanillaHudElements.INFO_BAR,
-            VanillaHudElements.INFO_BAR_FOREGROUND, VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.CROSSHAIR,
+            VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.CROSSHAIR,
             VanillaHudElements.TITLE_AND_SUBTITLE, VanillaHudElements.HELD_ITEM_TOOLTIP);
 
     private CardHud() {
@@ -70,8 +71,8 @@ public final class CardHud {
 
     static void register() {
         for (Identifier id : HIDDEN) {
-            HudElementRegistry.replaceElement(id, original -> (HudElement) g -> {
-                if (!CardSession.active()) original.extractRenderState(g);
+            HudElementRegistry.replaceElement(id, original -> (HudElement) (g, delta) -> {
+                if (!CardSession.active()) original.extractRenderState(g, delta);
             });
         }
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(RecallClient.ID, "card"), CardHud::extract);
@@ -84,7 +85,7 @@ public final class CardHud {
         }
     }
 
-    static void extract(GuiGraphicsExtractor g) {
+    static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
         CardSession s = CardSession.current();
         if (s == null) return;
         s.tick();
@@ -189,9 +190,9 @@ public final class CardHud {
 
     private static void drawBars(GuiGraphicsExtractor g, Font font, CardSession s) {
         // XP bar is the timer.
-        g.blitSprite(GuiPipeline.TEXTURED, XP_BACK, 0, -7, 182, 5);
+        g.blitSprite(RenderPipelines.GUI_TEXTURED, XP_BACK, 0, -7, 182, 5);
         int fill = (int) (s.timeLeft() * 183);
-        if (fill > 0) g.blitSprite(GuiPipeline.TEXTURED, XP_FILL, 182, 5, 0, 0, 0, -7, Math.min(182, fill), 5);
+        if (fill > 0) g.blitSprite(RenderPipelines.GUI_TEXTURED, XP_FILL, 182, 5, 0, 0, 0, -7, Math.min(182, fill), 5);
 
         // XP level: seconds left on the timer.
         String level = String.valueOf(s.secondsLeft());
@@ -212,20 +213,20 @@ public final class CardHud {
             int x = i * 8;
             int y = -17;
             if (wobble) y += (int) ((frame * 31 + i * 17) % 3) - 1;
-            g.blitSprite(GuiPipeline.TEXTURED, blink ? HEART_EMPTY_BLINK : HEART_EMPTY, x, y, 9, 9);
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, blink ? HEART_EMPTY_BLINK : HEART_EMPTY, x, y, 9, 9);
             int left = hh - i * 2;
-            if (left >= 2) g.blitSprite(GuiPipeline.TEXTURED, blink ? HEART_FULL_BLINK : HEART_FULL, x, y, 9, 9);
-            else if (left == 1) g.blitSprite(GuiPipeline.TEXTURED, blink ? HEART_HALF_BLINK : HEART_HALF, x, y, 9, 9);
+            if (left >= 2) g.blitSprite(RenderPipelines.GUI_TEXTURED, blink ? HEART_FULL_BLINK : HEART_FULL, x, y, 9, 9);
+            else if (left == 1) g.blitSprite(RenderPipelines.GUI_TEXTURED, blink ? HEART_HALF_BLINK : HEART_HALF, x, y, 9, 9);
         }
 
         // Hunger: progress on everything you're studying. Fills as the whole set gets known.
         int food = s.halfFood();
         for (int i = 0; i < 10; i++) {
             int x = 182 - i * 8 - 9;
-            g.blitSprite(GuiPipeline.TEXTURED, FOOD_EMPTY, x, -17, 9, 9);
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, FOOD_EMPTY, x, -17, 9, 9);
             int left = food - i * 2;
-            if (left >= 2) g.blitSprite(GuiPipeline.TEXTURED, FOOD_FULL, x, -17, 9, 9);
-            else if (left == 1) g.blitSprite(GuiPipeline.TEXTURED, FOOD_HALF, x, -17, 9, 9);
+            if (left >= 2) g.blitSprite(RenderPipelines.GUI_TEXTURED, FOOD_FULL, x, -17, 9, 9);
+            else if (left == 1) g.blitSprite(RenderPipelines.GUI_TEXTURED, FOOD_HALF, x, -17, 9, 9);
         }
     }
 
@@ -252,7 +253,7 @@ public final class CardHud {
      */
     private static void drawHotbar(GuiGraphicsExtractor g, CardSession s, Layout l) {
         if (l.count() == 0) {
-            g.blitSprite(GuiPipeline.TEXTURED, HOTBAR, 0, 0, BAR_W, BAR_H);
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, 0, 0, BAR_W, BAR_H);
             return;
         }
         int x0 = l.x();
@@ -288,11 +289,11 @@ public final class CardHud {
             int k = l.spans()[slot];
             int x = x0 - 1 + 20 * l.starts()[slot];
             int middle = 20 * (k - 1);
-            g.blitSprite(GuiPipeline.TEXTURED, SELECTION, SEL_W, SEL_H, 0, 0, x, -1, 12, SEL_H);
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, SELECTION, SEL_W, SEL_H, 0, 0, x, -1, 12, SEL_H);
             for (int c = 0; c < middle; c++) {
-                g.blitSprite(GuiPipeline.TEXTURED, SELECTION, SEL_W, SEL_H, 11, 0, x + 12 + c, -1, 1, SEL_H);
+                g.blitSprite(RenderPipelines.GUI_TEXTURED, SELECTION, SEL_W, SEL_H, 11, 0, x + 12 + c, -1, 1, SEL_H);
             }
-            g.blitSprite(GuiPipeline.TEXTURED, SELECTION, SEL_W, SEL_H, 12, 0, x + 12 + middle, -1, 12, SEL_H);
+            g.blitSprite(RenderPipelines.GUI_TEXTURED, SELECTION, SEL_W, SEL_H, 12, 0, x + 12 + middle, -1, 12, SEL_H);
         }
     }
 
@@ -303,7 +304,7 @@ public final class CardHud {
     }
 
     private static void bar(GuiGraphicsExtractor g, int u, int v, int x, int y, int width, int height) {
-        if (width > 0 && height > 0) g.blitSprite(GuiPipeline.TEXTURED, HOTBAR, BAR_W, BAR_H, u, v, x, y, width, height);
+        if (width > 0 && height > 0) g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, BAR_W, BAR_H, u, v, x, y, width, height);
     }
 
     /**

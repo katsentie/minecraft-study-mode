@@ -47,7 +47,7 @@ public final class RecallClient implements ClientModInitializer {
     }
 
     private static KeyMapping register(String name, int key) {
-        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + "." + name, InputConstants.Type.KEYBOARD, key, CATEGORY));
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + "." + name, InputConstants.Type.KEYSYM, key, CATEGORY));
     }
 
     private static void tick(Minecraft mc) {

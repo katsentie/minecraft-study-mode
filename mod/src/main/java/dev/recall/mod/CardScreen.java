@@ -37,25 +37,25 @@ public final class CardScreen extends Screen {
         hideCursor();
     }
 
-    /** 26.x only sends typed characters while text input is on; turn it on for typed cards. */
+    /** Turns text input on for typed cards. */
     private void syncTextInput() {
         CardSession s = CardSession.current();
         boolean want = s != null && s.typed && s.phase() != CardSession.Phase.CLOSING;
-        if (want && !textInput) minecraft.textInputManager().startTextInput(this);
-        else if (!want && textInput) minecraft.textInputManager().stopTextInput(this);
+        if (want && !textInput) minecraft.textInputManager().startTextInput();
+        else if (!want && textInput) minecraft.textInputManager().stopTextInput();
         textInput = want;
     }
 
     @Override
     public void removed() {
-        minecraft.textInputManager().stopTextInput(this);
+        minecraft.textInputManager().stopTextInput();
         var w = minecraft.getWindow();
-        InputConstants.releaseMouse(w, w.getScreenWidth() / 2.0, w.getScreenHeight() / 2.0);
+        InputConstants.grabOrReleaseMouse(w, InputConstants.CURSOR_NORMAL, w.getScreenWidth() / 2.0, w.getScreenHeight() / 2.0);
     }
 
     private void hideCursor() {
         var w = minecraft.getWindow();
-        InputConstants.grabMouse(w, w.getScreenWidth() / 2.0, w.getScreenHeight() / 2.0);
+        InputConstants.grabOrReleaseMouse(w, InputConstants.CURSOR_DISABLED, w.getScreenWidth() / 2.0, w.getScreenHeight() / 2.0);
     }
 
     /** Keep the screen up with no card, e.g. while the next card of a chain is fetched. */
@@ -92,15 +92,15 @@ public final class CardScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         // No blur: the world stays visible behind the card. Between cards, or while respawning,
         // keep the death tint the card draws so nothing flashes.
         if (CardSession.current() == null && isDead()) graphics.fillGradient(0, 0, width, height, 0x60500000, 0xA0803030);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics) {
-        extractBackground(graphics);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        extractBackground(graphics, mouseX, mouseY, a);
         CardSession s = CardSession.current();
         if (s != null) s.tick();
     }

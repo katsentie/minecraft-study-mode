@@ -1,6 +1,6 @@
 package dev.recall.mod;
 
-import com.mojang.blaze3d.Blaze3D;
+import net.minecraft.util.Util;
 import dev.recall.core.Protocol;
 import java.nio.file.Files;
 import java.util.List;
@@ -131,7 +131,7 @@ public final class StudySettings extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Open folder"), b -> {
             try {
                 Files.createDirectories(RecallClient.link().dataDir());
-                Blaze3D.openPath(RecallClient.link().dataDir());
+                Util.getPlatform().openPath(RecallClient.link().dataDir());
             } catch (Exception e) {
                 status = "Couldn't open the folder.";
             }
@@ -177,8 +177,8 @@ public final class StudySettings extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractRenderState(g, mouseX, mouseY, a);
         g.centeredText(font, title, width / 2, 12, 0xFFFFFFFF);
         for (Object[] h : headings) {
             int hy = (int) h[1];

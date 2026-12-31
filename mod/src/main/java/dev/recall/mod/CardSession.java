@@ -388,7 +388,7 @@ public final class CardSession {
 
     private static void sound(SoundEvent e, float pitch) {
         if (!RecallClient.link().settings().sounds) return;
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(e), pitch, 0.6f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(e, pitch, 0.6f));
     }
 
     static long now() {
