@@ -119,7 +119,7 @@ public final class CardListScreen extends Screen {
     }
 
     private void open(Card c) {
-        minecraft.gui.setScreen(new CardEditScreen(this, c));
+        minecraft.setScreen(new CardEditScreen(this, c));
     }
 
     private void delete() {
@@ -140,10 +140,8 @@ public final class CardListScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        int mouseX = g.mouseX();
-        int mouseY = g.mouseY();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractRenderState(g, mouseX, mouseY, a);
         g.centeredText(font, title, width / 2, 8, 0xFFFFFFFF);
         int listW = listWidth();
         int x = (width - listW) / 2;
@@ -234,6 +232,6 @@ public final class CardListScreen extends Screen {
     @Override
     public void onClose() {
         if (parent instanceof RecallBook b) b.reload();
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 }

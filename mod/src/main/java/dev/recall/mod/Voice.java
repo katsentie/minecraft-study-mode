@@ -172,8 +172,8 @@ public final class Voice {
     private static void fail(Minecraft mc, String why) {
         failed = true;
         stop();
-        if (mc.gui != null && mc.gui.hud != null) {
-            mc.gui.hud.setOverlayMessage(Component.literal("Voice answers are off: " + why + " Keys still work."), false);
+        if (mc.gui != null) {
+            mc.gui.setOverlayMessage(Component.literal("Voice answers are off: " + why + " Keys still work."), false);
         }
     }
 

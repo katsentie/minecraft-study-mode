@@ -5,7 +5,7 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.SharedSuggestionProvider;
 import com.mojang.brigadier.context.CommandContext;
 import dev.recall.core.Protocol;
 import java.util.ArrayList;
@@ -47,7 +47,7 @@ public final class StudyCommand {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> register(dispatcher));
         UseItemCallback.EVENT.register((player, level, hand) -> {
             if (!level.isClientSide() || !isStudyBook(player.getItemInHand(hand))) return InteractionResult.PASS;
-            Minecraft.getInstance().gui.setScreen(new RecallBook(null));
+            Minecraft.getInstance().setScreen(new RecallBook(null));
             // FAIL on the client: nothing is sent, so the server doesn't open the plain book over ours.
             return InteractionResult.FAIL;
         });
@@ -67,7 +67,7 @@ public final class StudyCommand {
                                 .suggests((c, b) -> {
                                     List<String> options = new ArrayList<>(subjects());
                                     options.add("all");
-                                    return SuggestionContext.suggest(options, b);
+                                    return SharedSuggestionProvider.suggest(options, b);
                                 })
                                 .executes(StudyCommand::study)))
                 .then(literal("toggle").executes(c -> setEnabled(c, !RecallClient.link().settings().enabled)))
@@ -141,11 +141,11 @@ public final class StudyCommand {
 
     /** From the client tick: open a screen a command asked for. */
     static void tick(Minecraft mc) {
-        if (toOpen == null || mc.gui.screen() != null) return;
+        if (toOpen == null || mc.screen != null) return;
         Supplier<Screen> s = toOpen;
         toOpen = null;
         Screen screen = s.get();
-        if (screen != null) mc.gui.setScreen(screen);
+        if (screen != null) mc.setScreen(screen);
     }
 
     private static int setEnabled(CommandContext<FabricClientCommandSource> c, boolean on) {

@@ -1,6 +1,6 @@
 package dev.recall.mod;
 
-import com.mojang.blaze3d.Blaze3D;
+import net.minecraft.util.Util;
 import dev.recall.core.Card;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -111,7 +111,7 @@ public final class CardEditScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Folder"), b -> {
             try {
                 Files.createDirectories(RecallClient.link().imagesDir());
-                Blaze3D.openPath(RecallClient.link().imagesDir());
+                Util.getPlatform().openPath(RecallClient.link().imagesDir());
             } catch (Exception ignored) {
             }
         }).bounds(fx + pw + 4, y, 60, 20).build());
@@ -189,9 +189,8 @@ public final class CardEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        float a = g.partialTicks();
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractRenderState(g, mouseX, mouseY, a);
         g.centeredText(font, title, width / 2, 10, 0xFFFFFFFF);
         int formW = Math.min(width - 20, 330);
         int x = (width - formW) / 2;
@@ -243,6 +242,6 @@ public final class CardEditScreen extends Screen {
     @Override
     public void onClose() {
         parent.reloadCards();
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 }

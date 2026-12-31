@@ -73,7 +73,7 @@ public final class MomentTrigger {
         if (!set.enabled || !set.survival()) return false;
         // Sneak-clicking places blocks against a workstation instead of opening it.
         if (player.isSecondaryUseActive() || player.isDeadOrDying() || player.isSpectator()) return false;
-        if (CardSession.active() || Minecraft.getInstance().gui.screen() != null) return false;
+        if (CardSession.active() || Minecraft.getInstance().screen != null) return false;
         return CardSession.now() - lastCardAt >= COOLDOWN_MS;
     }
 
@@ -97,7 +97,7 @@ public final class MomentTrigger {
             held = null;
             return;
         }
-        if (CardSession.active() || mc.gui.screen() != null) return;
+        if (CardSession.active() || mc.screen != null) return;
         Runnable click = held;
         held = null;
         replaying = true;

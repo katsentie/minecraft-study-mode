@@ -95,7 +95,7 @@ public final class DeathTrigger {
         RecallClient.holdCardScreen();
         RecallClient.link().fetchOne(ServerLink.currentServer(), n -> {
             chainFetching = false;
-            if (n != null && !CardSession.active() && Minecraft.getInstance().gui.screen() instanceof CardScreen) {
+            if (n != null && !CardSession.active() && Minecraft.getInstance().screen instanceof CardScreen) {
                 CardSession.open(n);
             } else if (!CardSession.active()) {
                 RecallClient.closeCardScreen();
@@ -140,12 +140,12 @@ public final class DeathTrigger {
         // Put the card up once nothing else is on screen. It replaces the death screen; closing
         // the card respawns you (see CardScreen). The loading screen after a respawn replaces any
         // screen, so a card that was up comes back here too.
-        boolean free = mc.gui.screen() == null || mc.gui.screen() instanceof DeathScreen;
+        boolean free = mc.screen == null || mc.screen instanceof DeathScreen;
         if (free && waiting != null) {
             Protocol.NextCard n = waiting;
             waiting = null;
             CardSession.open(n);
-        } else if (free && CardSession.active() && !(mc.gui.screen() instanceof CardScreen)) {
+        } else if (free && CardSession.active() && !(mc.screen instanceof CardScreen)) {
             RecallClient.showCardScreen();
         }
 

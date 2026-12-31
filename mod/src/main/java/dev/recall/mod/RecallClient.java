@@ -47,7 +47,7 @@ public final class RecallClient implements ClientModInitializer {
     }
 
     private static KeyMapping register(String name, int key) {
-        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + "." + name, InputConstants.Type.KEYBOARD, key, CATEGORY));
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + "." + name, InputConstants.Type.KEYSYM, key, CATEGORY));
     }
 
     private static void tick(Minecraft mc) {
@@ -72,20 +72,20 @@ public final class RecallClient implements ClientModInitializer {
         Voice.tick(mc);
 
         // Quiz cards come one after another once the book is closed.
-        if (!QUIZ.isEmpty() && mc.gui.screen() == null && !CardSession.active() && mc.player != null
+        if (!QUIZ.isEmpty() && mc.screen == null && !CardSession.active() && mc.player != null
                 && !mc.player.isDeadOrDying()) {
             CardSession.open(QUIZ.pollFirst());
         }
 
         while (bookKey.consumeClick()) {
-            if (mc.gui.screen() == null && !CardSession.active()) mc.gui.setScreen(new RecallBook(null));
+            if (mc.screen == null && !CardSession.active()) mc.setScreen(new RecallBook(null));
         }
         while (toggleKey.consumeClick()) {
             Protocol.Settings set = copy(link.settings());
             set.enabled = !set.enabled;
             link.saveSettings(set);
             if (!set.enabled) CardSession.drop();
-            mc.gui.hud.setOverlayMessage(Component.literal(set.enabled ? "Study Mode on" : "Study Mode off"), false);
+            mc.gui.setOverlayMessage(Component.literal(set.enabled ? "Study Mode on" : "Study Mode off"), false);
         }
     }
 
@@ -122,14 +122,14 @@ public final class RecallClient implements ClientModInitializer {
 
     static void showCardScreen() {
         Minecraft mc = Minecraft.getInstance();
-        if (!(mc.gui.screen() instanceof CardScreen)) mc.gui.setScreen(new CardScreen());
+        if (!(mc.screen instanceof CardScreen)) mc.setScreen(new CardScreen());
     }
 
     /** The card is done. If you're still dead the card screen respawns you before it goes. */
     static void closeCardScreen() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gui.screen() instanceof CardScreen cs) {
-            if (mc.player == null) mc.gui.setScreen(null);
+        if (mc.screen instanceof CardScreen cs) {
+            if (mc.player == null) mc.setScreen(null);
             else cs.finish();
         }
     }
@@ -137,6 +137,6 @@ public final class RecallClient implements ClientModInitializer {
     /** Keep the card screen up with no card while the next card of a chain is on its way. */
     static void holdCardScreen() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gui.screen() instanceof CardScreen cs) cs.hold();
+        if (mc.screen instanceof CardScreen cs) cs.hold();
     }
 }
