@@ -177,8 +177,8 @@ public final class StudySettings extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        super.extractRenderState(g);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.extractRenderState(g, mouseX, mouseY, a);
         g.centeredText(font, title, width / 2, 12, 0xFFFFFFFF);
         for (Object[] h : headings) {
             int hy = (int) h[1];
